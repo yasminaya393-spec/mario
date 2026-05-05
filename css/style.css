@@ -1,0 +1,67 @@
+/* Reseta margens e preenchimentos padrão do navegador*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Define a área visível do jogo e o fundo (céu e grama)*/
+.game-board {
+    width: 100%;
+    height: 500px;
+    border-bottom: 15px solid rgb(35, 160, 35); /* Chão verde*/
+    margin: 0 auto;
+    position: relative; /* Permite posicionar objetos dentro dele*/
+    overflow: hidden; /* Esconde o que sai da área do jogo*/
+    background: linear-gradient(#87CEEB, #E0F6FF); /* Degradê do céu*/
+}
+
+/* Configura o cano e sua animação de movimento da direita para esquerda*/
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    right: -80px;
+    animation: pipe-animation 1.5s infinite linear; /* Movimento contínuo*/
+}
+
+/* Configura o tamanho e a posição inicial do Mário*/
+.mario {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+}
+
+/* Classe que será adicionada via JS para fazer o Mário pular*/
+.jump {
+    animation: jump 500ms ease-out;
+}
+
+/* Configura as nuvens e sua animação lenta*/
+.clouds {
+    position: absolute;
+    width: 550px;
+    top: 70px;
+    animation: clouds-animation 20s infinite linear;
+}
+
+/* Define o caminho do cano: começa fora da tela à direita e vai até o final à esquerda*/
+@keyframes pipe-animation {
+    from { right: -80px; }
+    to { right: 100%; }
+}
+
+/* Define a trajetória do pulo: sobe até 180px e desce*/
+@keyframes jump {
+    0% { bottom: 0; }
+    40% { bottom: 180px; }
+    50% { bottom: 180px; }
+    60% { bottom: 180px; }
+    100% { bottom: 0; }
+}
+
+/* Define o movimento lento das nuvens*/
+@keyframes clouds-animation {
+    from { right: -550px; }
+    to { right: 100%; }
+}
